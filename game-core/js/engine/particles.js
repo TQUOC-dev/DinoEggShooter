@@ -18,9 +18,13 @@ export class Particles {
     this.items.push({ k: 'text', x, y, vx: 0, vy: -50, life: 1, max: 1, str, color, size });
   }
   trail(x, y, kind) {
-    const colors = { leaf: '#4ade80', bone: '#f5f0dc', fire: '#fb923c', crystal: '#6ee7b7', electric: '#fde047' };
+    const colors = {
+      leaf: '#4ade80', bone: '#f5f0dc', fire: '#fb923c', crystal: '#6ee7b7', electric: '#fde047',
+      frost: '#7dd3fc', shadow: '#c084fc', phoenix: '#f97316', plasma: '#22d3ee', dragon: '#fde047',
+    };
     const c = colors[kind] || '#fff';
-    this.items.push({ k: 'dot', x: x + (Math.random() - 0.5) * 4, y: y + (Math.random() - 0.5) * 4, vx: (Math.random() - 0.5) * 30, vy: (kind === 'fire' ? -20 : 10) + Math.random() * 10, life: 0.35, max: 0.35, color: c, size: kind === 'fire' ? 4 : 3 });
+    const big = kind === 'fire' || kind === 'phoenix' || kind === 'dragon';
+    this.items.push({ k: 'dot', x: x + (Math.random() - 0.5) * 4, y: y + (Math.random() - 0.5) * 4, vx: (Math.random() - 0.5) * 30, vy: (big ? -20 : 10) + Math.random() * 10, life: 0.35, max: 0.35, color: c, size: big ? 4 : 3 });
   }
   flash(x, y, color) { this.items.push({ k: 'ring', x, y, vx: 0, vy: 0, life: 0.3, max: 0.3, color, size: 6 }); }
   boom(x, y) {

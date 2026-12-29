@@ -45,6 +45,11 @@
     { "id": "bone", "name": "Đại Bác Xương T-Rex", "price": 350, "speedMult": 1.10, "aimMult": 1.05, "dropScoreMult": 1.0, "coinMult": 1.0, "trail": "bone", "desc": "Đạn nhanh hơn 10%" },
     { "id": "magma", "name": "Đại Bác Dung Nham", "price": 800, "speedMult": 1.05, "aimMult": 1.05, "dropScoreMult": 1.20, "coinMult": 1.0, "trail": "fire", "desc": "+20% điểm trứng rơi" },
     { "id": "emerald", "name": "Đại Bác Ngọc Lục Bảo", "price": 1400, "speedMult": 1.08, "aimMult": 1.45, "dropScoreMult": 1.10, "coinMult": 1.0, "trail": "crystal", "desc": "Tia ngắm dài hơn 45%" },
-    { "id": "tesla", "name": "Đại Bác Sấm Sét Cổ Đại", "price": 2500, "speedMult": 1.14, "aimMult": 1.25, "dropScoreMult": 1.15, "coinMult": 1.20, "trail": "electric", "desc": "+20% Xu cuối màn" }
+    { "id": "tesla", "name": "Đại Bác Sấm Sét Cổ Đại", "price": 2500, "speedMult": 1.14, "aimMult": 1.25, "dropScoreMult": 1.15, "coinMult": 1.20, "trail": "electric", "desc": "+20% Xu cuối màn" },
+    { "id": "frostfang", "name": "Pháo Băng Răng Nanh", "price": 3400, "speedMult": 1.18, "aimMult": 1.30, "dropScoreMult": 1.25, "coinMult": 1.15, "trail": "frost", "desc": "Nanh băng cực hàn, đạn siêu nhanh" },
+    { "id": "obsidian", "name": "Pháo Hắc Diện Thạch", "price": 4500, "speedMult": 1.16, "aimMult": 1.40, "dropScoreMult": 1.35, "coinMult": 1.20, "trail": "shadow", "desc": "Giáp núi lửa đen, +35% điểm rơi" },
+    { "id": "inferno", "name": "Hỏa Pháo Phượng Hoàng", "price": 6000, "speedMult": 1.22, "aimMult": 1.35, "dropScoreMult": 1.40, "coinMult": 1.25, "trail": "phoenix", "desc": "Cánh lửa rực cháy, uy lực bùng nổ" },
+    { "id": "plasma", "name": "Siêu Pháo Lượng Tử", "price": 8000, "speedMult": 1.26, "aimMult": 1.65, "dropScoreMult": 1.30, "coinMult": 1.30, "trail": "plasma", "desc": "Tia ngắm +65%, tốc đạn cực đại" },
+    { "id": "dragonlord", "name": "Long Vương Thần Pháo", "price": 12000, "speedMult": 1.28, "aimMult": 1.60, "dropScoreMult": 1.50, "coinMult": 1.45, "trail": "dragon", "desc": "Thần pháo tối thượng: +50% rơi & +45% Xu" }
   ]
 }

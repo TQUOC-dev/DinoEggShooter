@@ -51,8 +51,11 @@ export class SoundEngine {
       case 'shoot': {
         const c = data.cannon || 'wooden';
         if (c === 'tesla') { this.tone(900, 0.14, 'sawtooth', 0.12, 180); this.noise(0.08, 0.2, 2500); }
-        else if (c === 'magma') { this.tone(160, 0.18, 'square', 0.15, 60); this.noise(0.18, 0.25, 200); }
-        else if (c === 'emerald') { this.tone(700, 0.16, 'triangle', 0.2, 1300); this.tone(1400, 0.1, 'sine', 0.08, 700, 0.03); }
+        else if (c === 'magma' || c === 'inferno') { this.tone(150, 0.2, 'square', 0.16, 55); this.noise(0.2, 0.28, 180); }
+        else if (c === 'emerald' || c === 'frostfang') { this.tone(760, 0.16, 'triangle', 0.2, 1400); this.tone(1500, 0.1, 'sine', 0.08, 720, 0.03); }
+        else if (c === 'obsidian') { this.tone(120, 0.18, 'sawtooth', 0.18, 45); this.tone(240, 0.12, 'triangle', 0.14, 90); }
+        else if (c === 'plasma') { this.tone(1400, 0.14, 'sine', 0.16, 320); this.tone(2000, 0.1, 'sawtooth', 0.07, 450); }
+        else if (c === 'dragonlord') { this.tone(220, 0.22, 'sawtooth', 0.16, 80); this.tone(660, 0.16, 'triangle', 0.16, 1320, 0.03); }
         else if (c === 'bone') { this.tone(300, 0.1, 'square', 0.14, 120); this.tone(200, 0.1, 'triangle', 0.2, 90); }
         else { this.tone(420, 0.12, 'triangle', 0.22, 160); }
         break;

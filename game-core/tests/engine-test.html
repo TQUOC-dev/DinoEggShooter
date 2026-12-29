@@ -20,7 +20,7 @@ try {
 
   // 1. Cấu hình
   ok(config.powerups.map((p) => p.id).sort().join() === 'bomb,freeze,laser,rainbow', '4 power-up đủ');
-  ok(config.cannons.map((c) => c.id).join() === 'wooden,bone,magma,emerald,tesla', '5 đại bác đủ');
+  ok(config.cannons.map((c) => c.id).join() === 'wooden,bone,magma,emerald,tesla,frostfang,obsidian,inferno,plasma,dragonlord', '10 đại bác đủ');
   ok(levels.length >= 20, 'có >= 20 màn (' + levels.length + ')');
 
   // 2. Hình học lưới: hàng xóm đối xứng

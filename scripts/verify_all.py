@@ -61,7 +61,7 @@ def main():
     # 2. Dữ liệu màn chơi & cấu hình shop/đại bác
     cfg = C.read_json(C.GAME / "data" / "game-config.json")
     assert_true({p["id"] for p in cfg["powerups"]} == {"bomb", "rainbow", "laser", "freeze"}, "Đủ 4 power-ups trong game-config.json")
-    assert_true([c["id"] for c in cfg["cannons"]] == ["wooden", "bone", "magma", "emerald", "tesla"], "Đủ 5 đại bác trong game-config.json")
+    assert_true([c["id"] for c in cfg["cannons"]] == ["wooden", "bone", "magma", "emerald", "tesla", "frostfang", "obsidian", "inferno", "plasma", "dragonlord"], "Đủ 10 đại bác trong game-config.json")
 
     levels = C.read_json(C.GAME / "data" / "levels.json")["levels"]
     assert_true(len(levels) >= 20, f"Có >= 20 màn chơi ({len(levels)})")

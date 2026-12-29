@@ -4,11 +4,11 @@
   "apk": "apk/DinoEggShooter-latest.apk",
   "apkSha256": "ca231ba399da0f7b427d7e5f59251742a92899ce1308da5ecb10b5ec881e93b9",
   "apkSize": 1845275,
-  "updatedAt": "2026-12-29T11:17:24+07:00",
-  "otaVersion": 104,
-  "otaZip": "ota/ota-v104.zip",
-  "otaSha256": "7beaddf79d36a2e294a6805e2273bda8b7038cba39b098a5c18114d908ba53a9",
-  "otaSize": 35571,
-  "notes": "Tăng kích thước chữ By TQUOC",
-  "publishedAt": "2026-12-29T11:17:24+07:00"
+  "updatedAt": "2026-12-29T11:24:33+07:00",
+  "otaVersion": 105,
+  "otaZip": "ota/ota-v105.zip",
+  "otaSha256": "3d42fc8b2602c606254a845bc54aad0bbb46ebe113cc036c930f914e8253502c",
+  "otaSize": 36898,
+  "notes": "Thêm 5 mẫu đại bác uy lực mới (tổng 10 đại bác)",
+  "publishedAt": "2026-12-29T11:24:33+07:00"
 }
