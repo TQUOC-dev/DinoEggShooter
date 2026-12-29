@@ -1,0 +1,23 @@
+# Bảo mật chữ ký số Android (TUYỆT ĐỐI không đẩy lên GitHub)
+keystore/*.jks
+keystore/keystore.properties
+
+# Thư mục build, cache & cấu hình máy cục bộ
+.studio-profile/
+node_modules/
+dist/
+build/
+**/build/
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
+android-app/local.properties
+android-app/app/src/main/assets/game/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Giữ DinoEggShooter-latest.apk + gói OTA trên GitHub để cập nhật từ xa, bỏ qua các bản APK lưu trữ cũ cho nhẹ repo
+releases/apk/DinoEggShooter-v*.apk
+releases/apk/*.idsig

@@ -1,0 +1,50 @@
+{
+  "physics": {
+    "projectileSpeed": 780,
+    "minAngleDeg": 12,
+    "dropAnimSpeed": 90,
+    "aimBaseLength": 380
+  },
+  "economy": {
+    "startCoins": 150,
+    "goldEggCoins": 20,
+    "starCoinBonus": 8,
+    "scorePerCoin": 250,
+    "comboCoinBonus": 3,
+    "shotLeftCoin": 2,
+    "endlessScorePerCoin": 400
+  },
+  "powerupParams": {
+    "bombSteps": 2,
+    "laserShots": 5,
+    "freezeShots": 5,
+    "freezeSeconds": 12
+  },
+  "endless": {
+    "startSpeed": 5.5,
+    "speedGrowEvery": 35,
+    "speedGrow": 0.12,
+    "startRows": 5
+  },
+  "eggColors": [
+    { "id": 0, "name": "T-Rex", "color": "#ef4444" },
+    { "id": 1, "name": "Raptor", "color": "#3b82f6" },
+    { "id": 2, "name": "Stego", "color": "#22c55e" },
+    { "id": 3, "name": "Tricera", "color": "#eab308" },
+    { "id": 4, "name": "Ptero", "color": "#a855f7" },
+    { "id": 5, "name": "Plesio", "color": "#06b6d4" }
+  ],
+  "powerups": [
+    { "id": "bomb", "name": "Trứng Bom Núi Lửa", "desc": "Nổ vùng rộng, phá cả trứng đá", "price": 60, "icon": "💣" },
+    { "id": "rainbow", "name": "Trứng Cầu Vồng", "desc": "Ghép được với mọi màu", "price": 50, "icon": "🌈" },
+    { "id": "laser", "name": "Tia Laser Tiền Sử", "desc": "5 lượt ngắm chuẩn nảy 3 lần", "price": 40, "icon": "🎯" },
+    { "id": "freeze", "name": "Băng Hà Đóng Băng", "desc": "Tạm dừng tụt trần", "price": 45, "icon": "❄️" }
+  ],
+  "cannons": [
+    { "id": "wooden", "name": "Đại Bác Gỗ Tre", "price": 0, "speedMult": 1.0, "aimMult": 1.0, "dropScoreMult": 1.0, "coinMult": 1.0, "trail": "leaf", "desc": "Mặc định, đáng tin cậy" },
+    { "id": "bone", "name": "Đại Bác Xương T-Rex", "price": 350, "speedMult": 1.10, "aimMult": 1.05, "dropScoreMult": 1.0, "coinMult": 1.0, "trail": "bone", "desc": "Đạn nhanh hơn 10%" },
+    { "id": "magma", "name": "Đại Bác Dung Nham", "price": 800, "speedMult": 1.05, "aimMult": 1.05, "dropScoreMult": 1.20, "coinMult": 1.0, "trail": "fire", "desc": "+20% điểm trứng rơi" },
+    { "id": "emerald", "name": "Đại Bác Ngọc Lục Bảo", "price": 1400, "speedMult": 1.08, "aimMult": 1.45, "dropScoreMult": 1.10, "coinMult": 1.0, "trail": "crystal", "desc": "Tia ngắm dài hơn 45%" },
+    { "id": "tesla", "name": "Đại Bác Sấm Sét Cổ Đại", "price": 2500, "speedMult": 1.14, "aimMult": 1.25, "dropScoreMult": 1.15, "coinMult": 1.20, "trail": "electric", "desc": "+20% Xu cuối màn" }
+  ]
+}

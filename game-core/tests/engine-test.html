@@ -1,0 +1,114 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>engine-test</title>
+<pre id="result">RUNNING</pre>
+<script type="module">
+import { HexGrid, cols, cellX, EMPTY } from '../js/engine/hex-grid.js';
+import { computeAimRay } from '../js/engine/physics.js';
+import { Game } from '../js/game.js';
+import { defaultProfile } from '../js/platform/storage.js';
+
+const out = [];
+let fails = 0;
+const ok = (c, m) => { out.push((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
+
+function seeded(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+
+try {
+  const config = await (await fetch('../data/game-config.json')).json();
+  const { levels } = await (await fetch('../data/levels.json')).json();
+
+  // 1. Cấu hình
+  ok(config.powerups.map((p) => p.id).sort().join() === 'bomb,freeze,laser,rainbow', '4 power-up đủ');
+  ok(config.cannons.map((c) => c.id).join() === 'wooden,bone,magma,emerald,tesla', '5 đại bác đủ');
+  ok(levels.length >= 20, 'có >= 20 màn (' + levels.length + ')');
+
+  // 2. Hình học lưới: hàng xóm đối xứng
+  const g0 = HexGrid.fromLevel(levels[0].rows);
+  let sym = true;
+  g0.rows.forEach((row, r) => row.cells.forEach((_, c) => {
+    for (const [nr, nc] of g0.neighbors(r, c)) if (!g0.neighbors(nr, nc).some(([a, b]) => a === r && b === c)) sym = false;
+  }));
+  ok(sym, 'hàng xóm lục giác đối xứng');
+  ok(g0.neighbors(1, 3).length === 6 || g0.rows.length < 3, 'ô giữa có 6 hàng xóm');
+
+  // 3. Mọi màn: kích thước hàng + không có trứng lơ lửng
+  let bad = 0;
+  for (const lv of levels) {
+    const g = HexGrid.fromLevel(lv.rows);
+    lv.rows.forEach((s, i) => { if (s.length !== cols(i % 2)) bad++; });
+    if (g.floating().length) bad++;
+  }
+  ok(bad === 0, 'mọi màn hợp lệ & bám trần');
+
+  // 4. Trứng rơi tự do
+  const t = HexGrid.fromLevel(['00000000000', '.........0.', '.....'.padEnd(10, '.')]);
+  t.rows[2].cells[4] = 1; // lơ lửng
+  t.rows[1].cells[9] = 0;
+  ok(t.floating().some(([r, c]) => r === 2 && c === 4), 'phát hiện trứng lơ lửng');
+
+  // 5. Bot chơi toàn bộ màn
+  const prof = () => { const p = defaultProfile(config); p.coins = 0; return p; };
+  function bot(game, maxShots) {
+    let shots = 0, guard = 0;
+    while (game.state !== 'won' && game.state !== 'lost' && guard++ < 200000) {
+      if (game.state === 'aim') {
+        if (shots++ >= maxShots) { game.quitEndless(); if (game.state !== 'lost') game.startEnding('lost'); continue; }
+        let best = -1, bestA = Math.PI / 2;
+        for (let a = 0.22; a < Math.PI - 0.22; a += 0.04) {
+          game.angle = a;
+          const ray = computeAimRay(game.grid, a, { maxLen: 6000, maxBounces: 99 });
+          if (!ray.land) continue;
+          const { r, c } = ray.land;
+          game.grid.set(r, c, game.cur);
+          const n = game.grid.cluster(r, c).length;
+          game.grid.set(r, c, EMPTY);
+          const score = n + game.rng() * 0.5;
+          if (score > best) { best = score; bestA = a; }
+        }
+        game.shoot(bestA);
+      }
+      game.update(1 / 60);
+    }
+    return guard < 200000;
+  }
+
+  let wins = 0, finished = 0;
+  const lines = [];
+  for (const lv of levels) {
+    const game = new Game({ mode: 'campaign', level: lv, config, profile: prof(), rng: seeded(lv.id * 7919) });
+    const done = bot(game, 400);
+    if (done) finished++;
+    if (game.state === 'won') wins++;
+    lines.push(`L${lv.id}:${game.state}(score ${game.score}, shotsLeft ${game.shotsLeft})`);
+  }
+  ok(finished === levels.length, 'bot hoàn tất mọi màn không treo (' + finished + ')');
+  out.push('INFO ' + lines.join(' | '));
+  ok(wins >= 5, 'bot thắng được >= 5 màn (' + wins + ')');
+
+  // 6. Vô tận
+  const eg = new Game({ mode: 'endless', config, profile: prof(), rng: seeded(42) });
+  const endDone = bot(eg, 120);
+  ok(endDone && (eg.state === 'lost' || eg.state === 'won'), 'vô tận chạy & kết thúc (score ' + eg.score + ', rows ' + eg.grid.rows.length + ')');
+
+  // 7. Power-up
+  const pf = prof(); pf.coins = 500;
+  const pg = new Game({ mode: 'campaign', level: levels[3], config, profile: pf, rng: seeded(5) });
+  ok(pg.activatePowerup('laser').ok && pg.laserShots === 5, 'laser cấp 5 lượt');
+  ok(pg.activatePowerup('freeze').ok && pg.freezeShots === 5, 'freeze 5 lượt');
+  ok(pg.activatePowerup('bomb').ok && pg.armed === 'bomb', 'bom sẵn sàng');
+  const before = pf.items.bomb;
+  pg.shoot(Math.PI / 2);
+  for (let i = 0; i < 600 && pg.state === 'flying'; i++) pg.update(1 / 60);
+  ok(pf.items.bomb === before - 1, 'bom tiêu hao 1');
+  ok(pg.activatePowerup('rainbow').ok, 'cầu vồng sẵn sàng');
+  // mua nhanh khi hết vật phẩm
+  pf.items.bomb = 0; pf.coins = 100; pg.state = 'aim'; pg.armed = null;
+  const r2 = pg.activatePowerup('bomb');
+  ok(r2.ok && pf.coins === 40, 'mua nhanh bom trong trận');
+} catch (e) {
+  ok(false, 'EXCEPTION ' + e.stack);
+}
+document.getElementById('result').textContent = out.join('\n') + '\nSUMMARY fails=' + fails;
+document.title = 'DONE';
+</script>

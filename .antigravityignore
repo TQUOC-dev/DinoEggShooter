@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+**/build/
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
+releases/apk/*.apk
+releases/apk/*.idsig
+releases/ota/*.zip
+android-app/app/src/main/assets/game/
+.studio-profile/
+__pycache__/
+**/__pycache__/
+*.pyc

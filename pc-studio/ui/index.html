@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Dino Egg Studio</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header>
+  <div class="brand">🥚 Dino Egg Studio <small style="color:#fde68a;font-weight:700">By TQUOC</small> <small id="hdr-info"></small></div>
+  <nav id="tabs">
+    <button data-tab="play" class="on">🎮 Chơi &amp; Giả lập</button>
+    <button data-tab="design">🧩 Thiết kế màn &amp; Shop</button>
+    <button data-tab="ota">📡 Phát hành OTA</button>
+    <button data-tab="apk">📦 Build APK</button>
+  </nav>
+</header>
+
+<main>
+<!-- TAB 1 -->
+<section id="tab-play" class="tab on">
+  <div class="phone"><iframe id="sim" src="/game/index.html" title="Giả lập"></iframe></div>
+  <div class="panel">
+    <h3>Công cụ test nhanh</h3>
+    <button class="btn" id="t-coins">+1.000 Xu</button>
+    <button class="btn" id="t-unlock">Mở khóa tất cả màn</button>
+    <div class="row"><select id="t-level"></select><button class="btn" id="t-play">Chơi màn này</button></div>
+    <button class="btn" id="t-reload">⟳ Tải lại game (nóng)</button>
+    <button class="btn danger" id="t-reset">Xóa save giả lập</button>
+    <p class="hint">Giả lập dùng đúng mã nguồn <code>game-core</code> như trên Android. Chuột = kéo để ngắm, thả để bắn.</p>
+  </div>
+</section>
+
+<!-- TAB 2 -->
+<section id="tab-design" class="tab">
+  <div class="col left">
+    <h3>Danh sách màn</h3>
+    <select id="lv-list" size="14"></select>
+    <div class="row"><button class="btn" id="lv-add">+ Màn mới</button><button class="btn" id="lv-dup">Nhân bản</button><button class="btn danger" id="lv-del">Xóa</button></div>
+    <div class="row"><button class="btn" id="lv-up">↑</button><button class="btn" id="lv-down">↓</button></div>
+  </div>
+  <div class="col mid">
+    <div class="toolbar" id="palette"></div>
+    <canvas id="lv-canvas"></canvas>
+    <div class="row"><button class="btn" id="row-add">+ Hàng</button><button class="btn" id="row-del">− Hàng</button>
+      <button class="btn primary" id="lv-save">💾 Lưu tất cả màn</button><button class="btn" id="lv-test">▶ Lưu &amp; chơi thử</button></div>
+    <div id="lv-msg" class="msg"></div>
+  </div>
+  <div class="col right">
+    <h3>Thông số màn</h3>
+    <label>Tên<input id="f-name"></label>
+    <label>Số lượt bắn<input id="f-shots" type="number" min="1"></label>
+    <label>Tụt trần sau N lượt hụt<input id="f-drop" type="number" min="1"></label>
+    <label>Xu thưởng cơ bản<input id="f-reward" type="number" min="0"></label>
+    <label>Điểm 1★ / 2★ / 3★<span class="row"><input id="f-s1" type="number"><input id="f-s2" type="number"><input id="f-s3" type="number"></span></label>
+    <div id="lv-stats" class="hint"></div>
+    <h3>Shop &amp; Đại bác</h3>
+    <div id="cfg-box"></div>
+    <button class="btn primary" id="cfg-save">💾 Lưu cấu hình</button>
+    <div id="cfg-msg" class="msg"></div>
+  </div>
+</section>
+
+<!-- TAB 3 -->
+<section id="tab-ota" class="tab">
+  <div class="card">
+    <h3>Phát hành cập nhật OTA</h3>
+    <p>Địa chỉ LAN: <b id="o-url"></b> · Nội dung hiện tại: <b id="o-ver"></b></p>
+    <textarea id="o-notes" rows="3" placeholder="Ghi chú phiên bản (hiển thị trên điện thoại)"></textarea>
+    <button class="btn primary big" id="o-publish">🚀 Đóng gói &amp; Phát OTA ngay</button>
+    <div id="o-msg" class="msg"></div>
+    <h4>Cách điện thoại nhận bản mới</h4>
+    <ol>
+      <li>Điện thoại và máy tính cùng Wi-Fi. Mở game → <b>Cập Nhật OTA</b> → <b>Dò máy tính qua Wi-Fi</b> → <b>Kiểm tra &amp; Cập nhật</b>.</li>
+      <li>Nếu Windows Firewall chặn: chạy <code>scripts\allow-lan-firewall.ps1</code> (quyền Admin) một lần.</li>
+      <li>Qua Internet/GitHub: đẩy thư mục <code>releases/</code> lên GitHub rồi nhập vào game:<br><code>https://raw.githubusercontent.com/&lt;user&gt;/&lt;repo&gt;/&lt;branch&gt;/releases</code></li>
+    </ol>
+  </div>
+  <div class="card center">
+    <h3>Quét để tải trang cài đặt</h3>
+    <div id="o-qr"></div>
+    <p class="hint" id="o-qr-url"></p>
+    <h4>Manifest hiện tại</h4>
+    <pre id="o-manifest"></pre>
+  </div>
+</section>
+
+<!-- TAB 4 -->
+<section id="tab-apk" class="tab">
+  <div class="card">
+    <h3>Build APK Release (ký bằng keystore cố định)</h3>
+    <table class="kv">
+      <tr><td>applicationId</td><td id="a-appid"></td></tr>
+      <tr><td>versionCode / versionName</td><td id="a-ver"></td></tr>
+      <tr><td>Chữ ký SHA-256</td><td id="a-sha" class="mono"></td></tr>
+      <tr><td>Các APK đã build</td><td id="a-apks"></td></tr>
+    </table>
+    <label class="chk"><input type="checkbox" id="a-bump" checked> Tự tăng versionCode (khuyến nghị)</label>
+    <div class="row">
+      <button class="btn primary" id="a-build">🔨 Build bản APK Release mới</button>
+      <button class="btn" id="a-folder">📂 Mở thư mục APK</button>
+      <button class="btn" id="a-ks">🔑 Mở thư mục Keystore</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="a-install">📲 Cài qua ADB (adb install -r)</button>
+      <button class="btn" id="a-devs">Kiểm tra thiết bị</button><span id="a-dev" class="hint"></span>
+    </div>
+    <pre id="a-log" class="log"></pre>
+  </div>
+</section>
+</main>
+<script type="module" src="studio.js"></script>
+</body>
+</html>
