@@ -1,14 +1,14 @@
 {
-  "apkVersionCode": 3,
-  "apkVersionName": "1.0.2",
+  "apkVersionCode": 4,
+  "apkVersionName": "1.0.3",
   "apk": "apk/DinoEggShooter-latest.apk",
-  "apkSha256": "ca231ba399da0f7b427d7e5f59251742a92899ce1308da5ecb10b5ec881e93b9",
-  "apkSize": 1845275,
-  "updatedAt": "2026-12-29T11:24:33+07:00",
-  "otaVersion": 105,
-  "otaZip": "ota/ota-v105.zip",
-  "otaSha256": "3d42fc8b2602c606254a845bc54aad0bbb46ebe113cc036c930f914e8253502c",
-  "otaSize": 36898,
-  "notes": "Thêm 5 mẫu đại bác uy lực mới (tổng 10 đại bác)",
-  "publishedAt": "2026-12-29T11:24:33+07:00"
+  "apkSha256": "fe21301b5ffb9b4034147f55fa3fcea15437bbc11a21afae610c46046a3ce976",
+  "apkSize": 1846582,
+  "updatedAt": "2026-12-29T14:30:14+07:00",
+  "otaVersion": 106,
+  "otaZip": "ota/ota-v106.zip",
+  "otaSha256": "6e058ade582358f4aa000e10f74850d9a5535f117a499b3809c367fc28f73b94",
+  "otaSize": 36888,
+  "notes": "Đổi tên nhà phát hành thành By TQuoc123",
+  "publishedAt": "2026-12-29T14:29:04+07:00"
 }
