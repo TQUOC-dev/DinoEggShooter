@@ -1,14 +1,14 @@
 {
-  "apkVersionCode": 4,
-  "apkVersionName": "1.0.3",
+  "apkVersionCode": 5,
+  "apkVersionName": "1.0.4",
   "apk": "apk/DinoEggShooter-latest.apk",
-  "apkSha256": "fe21301b5ffb9b4034147f55fa3fcea15437bbc11a21afae610c46046a3ce976",
-  "apkSize": 1846582,
-  "updatedAt": "2026-12-29T14:30:14+07:00",
-  "otaVersion": 106,
-  "otaZip": "ota/ota-v106.zip",
-  "otaSha256": "6e058ade582358f4aa000e10f74850d9a5535f117a499b3809c367fc28f73b94",
-  "otaSize": 36888,
-  "notes": "Đổi tên nhà phát hành thành By TQuoc123",
-  "publishedAt": "2026-12-29T14:29:04+07:00"
+  "apkSha256": "2e4dd9a4f515e0ad5cff535c3227bd62942e1d66c6387fa906b7792cd1c25644",
+  "apkSize": 1846578,
+  "updatedAt": "2026-12-29T23:16:01+07:00",
+  "otaVersion": 107,
+  "otaZip": "ota/ota-v107.zip",
+  "otaSha256": "406c090e0a2269b3893fb1b7077de3bf8670b3ed80cc72e308f61cfd667b1d2b",
+  "otaSize": 36881,
+  "notes": "Đổi tên nhà phát hành thành By TQuoc",
+  "publishedAt": "2026-12-29T23:14:32+07:00"
 }

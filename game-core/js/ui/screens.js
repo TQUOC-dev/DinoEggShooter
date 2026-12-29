@@ -10,7 +10,7 @@ export function buildScreens(app) {
   const menu = mk('menu', `
     <div class="topbar"><div class="pill">🪙 <b class="coin-val">0</b></div><div class="grow"></div>
       <button class="icon" id="m-sfx">🔊</button><button class="icon" id="m-music">🎵</button></div>
-    <div class="logo"><div class="egg-logo">🥚</div><h1>BẮN TRỨNG<br>KHỦNG LONG</h1><p>Dino Egg Shooter</p><p class="byline">By TQuoc123</p></div>
+    <div class="logo"><div class="egg-logo">🥚</div><h1>BẮN TRỨNG<br>KHỦNG LONG</h1><p>Dino Egg Shooter</p><p class="byline">By TQuoc</p></div>
     <canvas id="menu-cannon" class="menu-cannon"></canvas>
     <div class="menu-btns">
       <button class="btn big primary" data-go="levels">▶ Chơi Vượt Màn</button>
