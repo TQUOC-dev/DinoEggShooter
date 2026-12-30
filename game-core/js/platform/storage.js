@@ -27,6 +27,7 @@ export function defaultProfile(config) {
     endlessHigh: 0,
     settings: { sfx: true, music: true },
     ota: { serverUrl: '' },
+    claimedGrants: [],
   };
 }
 
@@ -57,6 +58,18 @@ export const Storage = {
     if (!p.cannons.owned.includes('wooden')) p.cannons.owned.push('wooden');
     if (!p.cannons.owned.includes(p.cannons.equipped)) p.cannons.equipped = 'wooden';
     for (const pu of config.powerups) if (typeof p.items[pu.id] !== 'number') p.items[pu.id] = 0;
+    if (!Array.isArray(p.claimedGrants)) p.claimedGrants = [];
+    let granted = false;
+    for (const g of (config.economy.grants || [])) {
+      if (g && g.id && !p.claimedGrants.includes(g.id)) {
+        if (typeof g.setCoins === 'number') p.coins = g.setCoins;
+        if (typeof g.minCoins === 'number' && p.coins < g.minCoins) p.coins = g.minCoins;
+        if (typeof g.addCoins === 'number') p.coins += g.addCoins;
+        p.claimedGrants.push(g.id);
+        granted = true;
+      }
+    }
+    if (granted) p.updatedAt = Date.now();
     this.profile = p;
     this.persist();
     return p;

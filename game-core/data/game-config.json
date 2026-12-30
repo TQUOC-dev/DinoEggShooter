@@ -6,13 +6,16 @@
     "aimBaseLength": 380
   },
   "economy": {
-    "startCoins": 150,
+    "startCoins": 100000,
     "goldEggCoins": 20,
     "starCoinBonus": 8,
     "scorePerCoin": 250,
     "comboCoinBonus": 3,
     "shotLeftCoin": 2,
-    "endlessScorePerCoin": 400
+    "endlessScorePerCoin": 400,
+    "grants": [
+      { "id": "grant_100k_v108", "minCoins": 100000 }
+    ]
   },
   "powerupParams": {
     "bombSteps": 2,

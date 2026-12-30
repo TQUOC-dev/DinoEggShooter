@@ -1,6 +1,6 @@
 {
-  "otaVersion": 107,
-  "versionLabel": "1.0.0-ota.107",
-  "updatedAt": "2026-12-29T23:14:32+07:00",
-  "notes": "Đổi tên nhà phát hành thành By TQuoc"
+  "otaVersion": 108,
+  "versionLabel": "1.0.0-ota.108",
+  "updatedAt": "2026-12-30T09:18:04+07:00",
+  "notes": "Tăng vàng lên 100.000 Xu"
 }
